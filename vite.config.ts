@@ -15,6 +15,11 @@ export default defineConfig({
     }
   },
   server: {
+    // Windows throws EBUSY when the watcher opens a locked build artifact in
+    // the project root, which takes the dev server down with it.
+    watch: {
+      ignored: ['**/storybook-static/**', '**/artifacts/**', '**/dist/**']
+    },
     // Transform the default route graph early so the first browser hit is warmer.
     warmup: {
       clientFiles: [

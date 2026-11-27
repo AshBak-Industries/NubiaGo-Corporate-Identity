@@ -285,7 +285,7 @@ export function DocumentCoversPage() {
         ].map(([label, value]) => (
           <div key={label} className="bg-gray-50 px-kit-lg py-kit-md">
             <div className="text-kit-eyebrow font-semibold uppercase text-gray-500">{label}</div>
-            <div className="mt-kit-2xs text-kit-item font-medium capitalize text-ink">{value}</div>
+            <div className="mt-kit-2xs text-kit-item font-medium text-ink">{value}</div>
           </div>
         ))}
       </div>
