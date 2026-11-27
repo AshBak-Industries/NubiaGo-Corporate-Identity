@@ -1,33 +1,41 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import { BrandRule } from '../brand/Logo';
+import { navigation } from '@/data/navigation';
 
 interface PageHeaderProps {
-  code: string;
+  /** Defaults to the entry matching the current route in navigation.ts. */
+  code?: string;
   title: string;
-  folder: string;
+  /** Defaults to the entry matching the current route in navigation.ts. */
+  folder?: string;
   description: string;
   /** Optional production notes shown as chips under the title. */
   specs?: string[];
 }
 
 export function PageHeader({ code, title, folder, description, specs }: PageHeaderProps) {
+  const location = useLocation();
+  const fromNav = navigation.find((item) => item.path === location.pathname);
+  const sectionCode = code ?? fromNav?.code;
+  const sectionFolder = folder ?? fromNav?.folder;
   const chips = specs ?? ['Export PNG / PDF / SVG', 'sRGB · print CMYK notes', 'Artboard-locked'];
 
   return (
     <header className="mb-12 border-b border-gray-200 pb-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <BrandRule width={72} />
-        <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-500">
-          Section {code}
-        </p>
+        {sectionCode ? (
+          <p className="text-kit-eyebrow font-semibold uppercase text-gray-500">Section {sectionCode}</p>
+        ) : null}
       </div>
-      <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-gray-500">
-        {code} — {folder}
-      </p>
-      <h1 className="mt-2.5 max-w-4xl text-[clamp(28px,4vw,40px)] font-bold leading-[1.08] tracking-[-0.03em] text-ink">
-        {title}
-      </h1>
-      <p className="mt-3.5 max-w-3xl text-[15px] leading-relaxed text-gray-700">{description}</p>
+      {sectionCode && sectionFolder ? (
+        <p className="mt-5 text-kit-label font-semibold uppercase text-gray-500">
+          {sectionCode} — {sectionFolder}
+        </p>
+      ) : null}
+      <h1 className="mt-2.5 max-w-4xl text-kit-h1 font-bold text-ink">{title}</h1>
+      <p className="mt-3.5 max-w-3xl text-kit-lead text-gray-700">{description}</p>
       <ul className="mt-5 flex flex-wrap gap-2">
         {chips.map((chip) => (
           <li

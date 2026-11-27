@@ -57,9 +57,7 @@ export function BrandSystemPage() {
   return (
     <>
       <PageHeader
-        code="01"
         title={`${company.name} Design System`}
-        folder="01_BRAND_SYSTEM"
         description={`The single source of truth for every asset in this kit. Logo, colour, type, spacing, brand-book construction sheets and components are taken from the ${company.name} ${company.guidelines}.`}
       />
 

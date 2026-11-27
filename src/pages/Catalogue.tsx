@@ -69,9 +69,7 @@ export function CataloguePage() {
   return (
     <>
       <PageHeader
-        code="08"
         title="Product Catalogue"
-        folder="08_CATALOGUE"
         description="A B2B catalogue system with TOC, photo-led category openers, supplier story, grid, specs and contact — shared running header/footer." />
       
 

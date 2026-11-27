@@ -113,9 +113,7 @@ export function EmailPage() {
   return (
     <>
       <PageHeader
-        code="03"
         title="Email System"
-        folder="03_EMAIL"
         description="Thirteen Outlook-safe HTML signatures on one restrained palette — Primary accent only, Arial stack, nested tables. Standard is the approved master; each role keeps a distinct layout."
         specs={['Client preview · Gmail / Outlook / Apple', 'HTML copy-paste', '≤560 px width']}
       />

@@ -88,9 +88,7 @@ export function BusinessPlanPage() {
   return (
     <>
       <PageHeader
-        code="12"
         title="Business Plan"
-        folder="12_BUSINESS_PLAN"
         description="AshBak Industries Master Business Plan — $0 → $250M annual revenue. Cover uses reversed primary with oversized year (annual-report DNA). Download each page as PNG/PDF, or the full merged document at A4 · 300 dpi."
         specs={['A4 · 300 dpi', `${pageCount} artboards`, 'AshBak only']}
       />

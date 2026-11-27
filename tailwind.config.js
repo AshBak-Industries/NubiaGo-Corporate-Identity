@@ -13,9 +13,13 @@ export default {
         },
         ink: 'var(--brand-ink)',
         gray: {
-          700: 'var(--brand-gray-700)',
-          500: 'var(--brand-gray-500)',
+          100: 'var(--brand-gray-100)',
           200: 'var(--brand-gray-200)',
+          300: 'var(--brand-gray-300)',
+          400: 'var(--brand-gray-400)',
+          500: 'var(--brand-gray-500)',
+          600: 'var(--brand-gray-600)',
+          700: 'var(--brand-gray-700)',
           50: 'var(--brand-gray-50)'
         },
         state: {
@@ -62,6 +66,29 @@ export default {
         lg: 'var(--radius)',
         md: 'var(--radius)',
         sm: 'var(--radius)'
+      },
+      /* Kit chrome rhythm. Mirrors the 8px-base scale documented on the Brand System
+         page, which the config previously did not enforce. `kit-*` names avoid
+         colliding with Tailwind's numeric spacing scale used inside artboards. */
+      spacing: {
+        'kit-2xs': '4px',
+        'kit-xs': '8px',
+        'kit-sm': '12px',
+        'kit-md': '16px',
+        'kit-lg': '24px',
+        'kit-xl': '32px',
+        'kit-2xl': '48px',
+        'kit-3xl': '64px'
+      },
+      fontSize: {
+        'kit-eyebrow': ['10px', { lineHeight: '1.4', letterSpacing: '0.16em' }],
+        'kit-label': ['11px', { lineHeight: '1.4', letterSpacing: '0.18em' }],
+        'kit-meta': ['11px', { lineHeight: '1.5' }],
+        'kit-small': ['12px', { lineHeight: '1.5' }],
+        'kit-body': ['13px', { lineHeight: '1.65' }],
+        'kit-lead': ['15px', { lineHeight: '1.6' }],
+        'kit-title': ['16px', { lineHeight: '1.4', letterSpacing: '-0.015em' }],
+        'kit-h1': ['clamp(28px, 4vw, 40px)', { lineHeight: '1.08', letterSpacing: '-0.03em' }]
       },
       fontFamily: {
         sans: ['Inter Tight', 'ui-sans-serif', 'system-ui', 'sans-serif']

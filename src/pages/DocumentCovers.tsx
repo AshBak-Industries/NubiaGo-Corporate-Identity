@@ -271,9 +271,7 @@ export function DocumentCoversPage() {
   return (
     <>
       <PageHeader
-        code="07"
         title="Document Covers"
-        folder="07_DOCUMENT_COVERS"
         description="Fourteen A4 covers on one grid, distinguished by field rather than by ornament. Every cover carries the document type, title, date and reference in the same positions so a stack of them reads as one library."
         specs={['Family filters', 'A4 · 210 × 297 mm', '14 covers']}
       />

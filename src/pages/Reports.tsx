@@ -65,9 +65,7 @@ export function ReportsPage() {
   return (
     <>
       <PageHeader
-        code="09"
         title="Corporate Reports"
-        folder="09_REPORTS"
         description="A report shell that carries company, technical, sales and project reporting: cover, executive summary, data pages, tables, conclusions and contact. Charts use Primary Light with the current period in Gold, and every figure carries a source line." />
       
 

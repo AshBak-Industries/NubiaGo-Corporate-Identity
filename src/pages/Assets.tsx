@@ -60,9 +60,7 @@ export function AssetsPage() {
   return (
     <>
       <PageHeader
-        code="11"
         title="Assets, Patterns & Export"
-        folder="11_ASSETS"
         description="Favicons, app icons, icon sheet, brand patterns, QR placeholders, export rules, and download packs for handoff."
       />
 

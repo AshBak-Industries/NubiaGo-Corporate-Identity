@@ -334,9 +334,7 @@ export function PresentationPage() {
   return (
     <>
       <PageHeader
-        code="04"
         title="Corporate Presentation Template"
-        folder="04_PRESENTATION"
         description="A 1280 × 720 master with 27 reusable layouts on one grid: 64 px margins, a fixed heading block, and a footer carrying the wordmark, domain and slide number on every content slide."
         specs={['16:9 · 1280 × 720', '27 layouts', 'Thumbnail rail']}
       />

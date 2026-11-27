@@ -29,9 +29,7 @@ export function BusinessCardPage() {
   return (
     <>
       <PageHeader
-        code="06"
         title="Business Card"
-        folder="06_BUSINESS_CARD"
         description="3.5 × 2 in (88.9 × 50.8 mm) at 300 dpi. Nine duplex sets — each with a Front and Back. Every pair has its own creative concept (mirror, invert, gatefold, day/night, whisper/echo, field/void, wrap, registration). Solid fields only. Bleed artboards (+3 mm) for every face."
         specs={['3.5 × 2 in · 300 dpi', '9 duplex sets', '18 bleed faces']}
       />

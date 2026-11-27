@@ -69,9 +69,7 @@ export function DigitalPage() {
   return (
     <>
       <PageHeader
-        code="10"
         title="Digital & Social"
-        folder="10_DIGITAL_SOCIAL"
         description={`Complete digital face of ${company.name}: master directions, LinkedIn / Facebook / X / Google covers, profiles, highlights, alive + announcement posts, and platform safe areas.`}
         specs={['Platform tabs', 'Lazy artboards', 'Safe-area overlays']}
       />

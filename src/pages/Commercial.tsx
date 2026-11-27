@@ -27,9 +27,7 @@ export function CommercialPage() {
   return (
     <>
       <PageHeader
-        code="05"
         title="Commercial Documents"
-        folder="05_COMMERCIAL_DOCUMENTS"
         description="One document engine — header, party blocks, line-item table, totals and terms — across quotation, invoice, credit instruments, logistics and account documents. Figures are tabular and right-aligned so totals can be checked at a glance." />
       
       <GroupLabel note="For international B2B customers">Quotation — standard</GroupLabel>

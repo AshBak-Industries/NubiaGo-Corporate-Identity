@@ -7,19 +7,30 @@ import { useCompany, useBrandSettings } from '@/lib/brand-context';
 import { BrandSettingsDialog } from '@/components/layout/BrandSettings';
 import { Button } from '@/components/ui/button';
 
-function BrandSwitcher({ className = '' }: { className?: string }) {
-  const { brand } = useBrandSettings();
-  return (
-    <label className={`flex flex-col gap-1.5 ${className}`}>
-      <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">Active brand</span>
+function BrandSwitcher({ compact = false }: { compact?: boolean }) {
+  const { brand, switchBrand } = useBrandSettings();
+
+  if (compact) {
+    return (
       <select
         value={brand}
         aria-label="Active brand"
-        onChange={(e) => {
-          const newBrand = e.target.value;
-          localStorage.setItem('brand-settings', JSON.stringify({ brand: newBrand, company: {} }));
-          window.location.reload();
-        }}
+        onChange={(e) => switchBrand(e.target.value)}
+        className="max-w-[110px] border border-gray-200 bg-white px-2 py-1.5 text-[12px] text-ink outline-none"
+      >
+        <option value="nubiago">NubiaGo</option>
+        <option value="ashbak">AshBak</option>
+      </select>
+    );
+  }
+
+  return (
+    <label className="flex flex-col gap-1.5">
+      <span className="text-kit-eyebrow font-semibold uppercase text-gray-500">Active brand</span>
+      <select
+        value={brand}
+        aria-label="Active brand"
+        onChange={(e) => switchBrand(e.target.value)}
         className="w-full border border-gray-200 bg-white px-2.5 py-2 text-[13px] text-ink outline-none transition-colors focus:border-brand"
       >
         <option value="nubiago">NubiaGo</option>
@@ -109,21 +120,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="sticky top-0 z-20 flex items-center justify-between gap-2 border-b border-gray-200 bg-white px-4 py-3 lg:hidden print:hidden">
           <Logo size={19} />
           <div className="flex min-w-0 shrink-0 items-center gap-1.5">
-            <select
-              value={brand}
-              aria-label="Active brand"
-              onChange={(e) => {
-                localStorage.setItem(
-                  'brand-settings',
-                  JSON.stringify({ brand: e.target.value, company: {} })
-                );
-                window.location.reload();
-              }}
-              className="max-w-[110px] border border-gray-200 bg-white px-2 py-1.5 text-[12px] text-ink outline-none"
-            >
-              <option value="nubiago">NubiaGo</option>
-              <option value="ashbak">AshBak</option>
-            </select>
+            <BrandSwitcher compact />
             <BrandSettingsDialog />
             <Button
               type="button"
@@ -145,8 +142,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         ) : null}
 
-        <div className="sticky top-0 z-10 hidden border-b border-gray-200 bg-white/95 px-8 py-2.5 backdrop-blur-sm print:hidden lg:block lg:px-12">
-          <div className="mx-auto flex max-w-[1220px] items-center justify-between gap-4">
+        <div className="sticky top-0 z-10 hidden border-b border-gray-200 bg-white/95 px-4 py-2.5 backdrop-blur-sm print:hidden sm:px-6 lg:block lg:px-8">
+          <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-4">
             <div className="flex min-w-0 items-baseline gap-3">
               <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500 tabular-nums">
                 {String(sectionIndex).padStart(2, '0')} / {String(navItems.length).padStart(2, '0')}
@@ -162,9 +159,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <main
           id="kit-main"
-          className="mx-auto w-full max-w-[1220px] px-5 py-10 sm:px-8 lg:px-12 lg:py-12"
+          className="mx-auto w-full max-w-[1320px] px-4 py-8 sm:px-6 lg:px-8 lg:py-12"
         >
-          <div className="border border-gray-200 bg-white px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
+          <div className="border border-gray-200 bg-white px-5 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-14">
             {children}
           </div>
         </main>

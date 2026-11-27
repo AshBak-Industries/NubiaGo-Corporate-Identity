@@ -157,9 +157,7 @@ export function LetterheadPage() {
   return (
     <>
       <PageHeader
-        code="02"
         title="Corporate Letterhead"
-        folder="02_LETTERHEAD"
         description="A4 letterheads on a shared 17 mm margin, plus DL / C5 envelopes and with-compliments. Branding stays in the header/footer so the body remains clean for international correspondence."
       />
 
