@@ -11,6 +11,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test:visual": "node scripts/visual-smoke.mjs",
+    "test:layout": "node scripts/page-shots.mjs",
+    "test:parity": "node scripts/export-parity.mjs",
     "ci:visual": "npm run build-storybook && npm run test:visual",
     "deploy": "npm run build && wrangler pages deploy dist --project-name=nubiago-corporate-identity --commit-dirty=true"
   },

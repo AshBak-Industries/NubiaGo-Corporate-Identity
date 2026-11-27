@@ -13,12 +13,8 @@ export default {
         },
         ink: 'var(--brand-ink)',
         gray: {
-          100: 'var(--brand-gray-100)',
           200: 'var(--brand-gray-200)',
-          300: 'var(--brand-gray-300)',
-          400: 'var(--brand-gray-400)',
           500: 'var(--brand-gray-500)',
-          600: 'var(--brand-gray-600)',
           700: 'var(--brand-gray-700)',
           50: 'var(--brand-gray-50)'
         },

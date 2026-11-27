@@ -89,3 +89,82 @@ Then delete page-level `mb-*` overrides rather than restacking them. Cap prose b
 ## Out of scope
 
 Artboard interiors, export geometry, the `--radius: 0px` sharp-corner language, `DigitalSocial.tsx` file relocation, and any change to the brand palettes themselves.
+
+---
+
+# Results — 2026-11-28
+
+Phases 0-6 landed as six commits: `8c2e23f` (0), `d894df3` (1), `afc0cf7` (2),
+`78547bc` (3), `d60a341` (4), `fb36f67` (5), plus the Phase 6 verification
+commit.
+
+## What the plan got wrong
+
+Four assumptions were disproved by reading the files rather than trusting the
+survey, and the work was scoped down accordingly:
+
+- **DocumentCovers was not hand-building chrome.** `CoverSlot` already wraps
+  `GroupLabel` + `AssetFrame` + `LazyMount` for all 14 covers.
+- **Its 110 px gaps were not a defect.** They are `AssetFrame`'s 64 px plus the
+  `GroupLabel` block (22 px + 24 px). Measuring rendered bounding boxes, not
+  wrapper margins, is what settled this.
+- **Reports needed nothing.** It has 7 `GroupLabel` / 7 `AssetFrame` pairs, and
+  both raw `<section>` elements (lines 193, 214) sit inside the data-page
+  artboard range 179-233, so they are frozen by the export constraint.
+- **Catalogue and Commercial were already clean** at page level; every literal
+  in them lives inside an A4 or spread artboard.
+
+Phase 4 therefore reduced to `Presentation` and Phase 5 to `Digital` +
+`BusinessPlan`.
+
+## Phase 0 overreach, found and reverted
+
+Phase 0 claimed the `.nubiago-theme` redeclaration of `--brand-gray-700:
+#1A1A1A` was drift and deleted it, and it mapped `gray-100/300/400/600` to new
+CSS variables. Both changed exported pixels, which the plan explicitly listed
+as out of scope ("any change to the brand palettes themselves"):
+
+- `#1A1A1A` is NubiaGo's documented **Black** (`src/data/brand.ts:25`), while
+  `#111112` is AshBak's **Dark Gray** (`src/data/brand-ashbak.ts:25`). The two
+  brands are *meant* to differ at that step. Deleting the override pushed
+  every NubiaGo `text-gray-700` — 105 uses in artboard components — to
+  AshBak's near-black.
+- `gray-100/300/400/600` were never brand-documented. Mapping them replaced
+  Tailwind's values with the Neutral ramp at 16 artboard sites, mostly the
+  AshBak business plan.
+
+Reverted: `:root` now carries NubiaGo's own `--brand-gray-700: #1A1A1A`
+(making the ":root is NubiaGo" comment finally true), `.nubiago-theme` restates
+it, and the four undocumented keys are out of `tailwind.config.js` again.
+
+## Verification
+
+- `scripts/export-parity.mjs` (new, `npm run test:parity`) resolves every grey
+  step per brand from the utilities Tailwind actually emitted: **16/16 match
+  their pre-plan values, 0 drifts**. It exits non-zero on drift.
+- `scripts/page-shots.mjs` gained a gate (`npm run test:layout`): route
+  failures, off-scale chrome margins and leaked grey utilities now fail the
+  run. **23/23 brand-route combinations pass**, median content width 1078 px
+  (was 1042), 0 leaked grey classes.
+- `node scripts/bp-export-test.mjs`: 17 PDF pages, cover 2480x3508, page
+  595.28x841.89 pt — unchanged.
+- `npm run build` succeeds; `eslint src` reports 0 errors / 35 warnings, all
+  pre-existing. `.eslintrc.cjs` now ignores `storybook-static` and `artifacts`;
+  without that, `npm run lint` reported 5463 problems from build output.
+- `npm run test:visual`: 5 stories pass.
+- Cumulative `git diff 52300c0..HEAD -- src/components` touches only
+  `layout/AppShell.tsx`, `ui/AssetFrame.tsx`, `ui/PageHeader.tsx`,
+  `ui/SectionTabs.tsx`. No artboard component file changed, and the
+  `AssetFrame` edits are all in the header above `[data-artboard]` and are
+  value-preserving (`mb-kit-3xl` = old `mb-16`, `text-kit-title` = old
+  `text-[16px] tracking-[-0.015em]`).
+- Print CSS at `.print-active` / `.asset-scale` / `.asset-clip` is untouched.
+
+## Still open
+
+- `src/utils/exportAsset.ts:134` fails `tsc` (`WebkitFontSmoothing` is not in
+  `Partial<CSSStyleDeclaration>`). Present before this plan; left alone.
+- Brand-Neutral alignment of `gray-100/300/400/600` is a legitimate change but
+  it moves exports, so it needs a deliberate decision and a re-baseline.
+- `npm run lint` lints `scripts/*.js` with a browser-only `env`; `require` is
+  reported as undefined there and in `tailwind.config.js`.

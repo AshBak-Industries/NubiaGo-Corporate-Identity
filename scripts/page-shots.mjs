@@ -143,3 +143,27 @@ console.log(
     `${leaks.size} leaked gray classes`
 );
 console.log(`report: ${join(outDir, 'report.json')}`);
+
+// Gate: kit chrome margins must come from the spacing scale, no raw gray
+// utility may leak into chrome, and every route must render.
+const SCALE = new Set([4, 8, 12, 16, 24, 32, 48, 64]);
+const offScale = Object.entries(report.pages)
+  .filter(([, p]) => !p.error)
+  .flatMap(([key, p]) =>
+    (p.mbValues || [])
+      .map(Number)
+      .filter((v) => v !== 0 && !SCALE.has(v))
+      .map((v) => `${key}: ${v}px`)
+  );
+const failed = Object.entries(report.pages).filter(([, p]) => p.error);
+for (const [key, p] of failed) console.log(`FAIL ${key} — ${String(p.error).slice(0, 90)}`);
+for (const note of offScale) console.log(`OFF-SCALE ${note}`);
+for (const leak of leaks) console.log(`LEAK ${leak}`);
+
+if (failed.length || offScale.length || leaks.size) {
+  console.error(
+    `\nlayout gate: ${failed.length} failed · ${offScale.length} off-scale margins · ${leaks.size} leaked gray classes`
+  );
+  process.exit(1);
+}
+console.log('layout gate: pass');
