@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { PageHeader, GroupLabel } from '../components/ui/PageHeader';
+import { PageHeader, GroupLabel, Prose } from '../components/ui/PageHeader';
 import { AssetFrame } from '../components/ui/AssetFrame';
 import { SectionTabs } from '../components/ui/SectionTabs';
 import { LazyMount } from '../components/ui/LazyMount';
@@ -276,16 +276,16 @@ export function DocumentCoversPage() {
         specs={['Family filters', 'A4 · 210 × 297 mm', '14 covers']}
       />
 
-      <div className="mb-8 grid gap-px bg-gray-200 sm:grid-cols-4">
+      <div className="mb-kit-xl grid gap-px bg-gray-200 sm:grid-cols-4">
         {[
           ['Library', `${catalog.length} covers`],
           ['Grid', '64 mm margins · A4'],
           ['Filter', family === 'all' ? 'All families' : family],
           ['Showing', String(visible.length)]
         ].map(([label, value]) => (
-          <div key={label} className="bg-gray-50 px-5 py-4">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">{label}</div>
-            <div className="mt-1 text-[14px] font-medium capitalize text-ink">{value}</div>
+          <div key={label} className="bg-gray-50 px-kit-lg py-kit-md">
+            <div className="text-kit-eyebrow font-semibold uppercase text-gray-500">{label}</div>
+            <div className="mt-kit-2xs text-kit-item font-medium capitalize text-ink">{value}</div>
           </div>
         ))}
       </div>
@@ -295,10 +295,10 @@ export function DocumentCoversPage() {
         active={family}
         onChange={(id) => setFamily(id as FamilyFilter)}
       />
-      <p className="mb-8 text-[13px] leading-relaxed text-gray-700">{activeNote}</p>
+      <Prose>{activeNote}</Prose>
 
       {visible.length === 0 ? (
-        <p className="border border-dashed border-gray-200 bg-gray-50 px-5 py-8 text-[13px] text-gray-500">
+        <p className="border border-dashed border-gray-200 bg-gray-50 px-kit-lg py-kit-xl text-kit-body text-gray-500">
           No covers in this family.
         </p>
       ) : (

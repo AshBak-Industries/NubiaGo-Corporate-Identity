@@ -174,9 +174,9 @@ export function EmailPage() {
         );
       })}
 
-      <div className="mb-kit-3xl border-l-2 border-brand-gold bg-gray-50 px-5 py-4 text-[13px] leading-relaxed text-gray-700">
+      <div className="mb-kit-3xl border-l-2 border-brand-gold bg-gray-50 px-kit-lg py-kit-md text-kit-body leading-relaxed text-gray-700">
         <strong className="font-semibold text-ink">Implementation.</strong> Copy the HTML and paste it into the
-        signature editor, or import the downloaded <code className="text-[12px]">.html</code> file. Wordmarks are
+        signature editor, or import the downloaded <code className="text-kit-small">.html</code> file. Wordmarks are
         Outlook-safe text (Arial stack) — never paste a screenshot of a signature.
       </div>
       <GroupLabel note="Modular blocks · 600 px email column">Newsletter template</GroupLabel>
@@ -347,18 +347,18 @@ export function EmailPage() {
 
       <GroupLabel note="ESP QA before send">Client notes</GroupLabel>
       <div className="mb-kit-3xl overflow-hidden border border-gray-200">
-        <table className="w-full border-collapse text-[12px]">
+        <table className="w-full border-collapse text-kit-small">
           <thead>
-            <tr className="border-b-2 border-brand bg-gray-50 text-left text-[10px] uppercase tracking-[0.12em] text-gray-500">
-              <th className="px-4 py-2.5 font-medium">Client</th>
-              <th className="px-4 py-2.5 font-medium">Note</th>
+            <tr className="border-b-2 border-brand bg-gray-50 text-left text-kit-eyebrow uppercase text-gray-500">
+              <th className="px-kit-md py-kit-sm font-medium">Client</th>
+              <th className="px-kit-md py-kit-sm font-medium">Note</th>
             </tr>
           </thead>
           <tbody>
             {emailClientNotes.map(([client, note]) => (
               <tr key={client} className="border-b border-gray-200">
-                <td className="whitespace-nowrap px-4 py-2.5 font-medium text-ink">{client}</td>
-                <td className="px-4 py-2.5 text-gray-700">{note}</td>
+                <td className="whitespace-nowrap px-kit-md py-kit-sm font-medium text-ink">{client}</td>
+                <td className="px-kit-md py-kit-sm text-gray-700">{note}</td>
               </tr>
             ))}
           </tbody>
