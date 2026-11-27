@@ -106,7 +106,7 @@ export function BusinessPlanPage() {
         ))}
       </div>
 
-      <div className="mb-10 flex flex-wrap items-center gap-3 border border-gray-200 bg-gray-50 px-5 py-4 print:hidden">
+      <div className="mb-kit-xl flex flex-wrap items-center gap-3 border border-gray-200 bg-gray-50 px-5 py-4 print:hidden">
         <Button type="button" onClick={() => void downloadFullPdf()} disabled={packBusy !== null}>
           {packBusy === 'pdf' ? (
             <Loader2Icon className="animate-spin" strokeWidth={1.5} />

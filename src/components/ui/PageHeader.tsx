@@ -22,7 +22,7 @@ export function PageHeader({ code, title, folder, description, specs }: PageHead
   const chips = specs ?? ['Export PNG / PDF / SVG', 'sRGB · print CMYK notes', 'Artboard-locked'];
 
   return (
-    <header className="mb-12 border-b border-gray-200 pb-8">
+    <header className="mb-kit-3xl border-b border-gray-200 pb-kit-xl">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <BrandRule width={72} />
         {sectionCode ? (
@@ -52,13 +52,19 @@ export function PageHeader({ code, title, folder, description, specs }: PageHead
 
 export function GroupLabel({ children, note }: { children: React.ReactNode; note?: string }) {
   return (
-    <div className="mb-6 mt-4">
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-gray-200 pb-2">
-        <h2 className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.18em] text-brand">
-          {children}
-        </h2>
-        {note ? <span className="min-w-0 text-[12px] leading-snug text-gray-500">{note}</span> : null}
+    <div className="mb-kit-lg">
+      <div className="flex flex-wrap items-baseline gap-x-kit-sm gap-y-kit-2xs border-b border-gray-200 pb-kit-2xs">
+        <h2 className="shrink-0 text-kit-label font-semibold uppercase text-brand">{children}</h2>
+        {note ? <span className="min-w-0 text-kit-small leading-snug text-gray-500">{note}</span> : null}
       </div>
     </div>
   );
+}
+
+/**
+ * Intro copy that belongs to the GroupLabel above it rather than to a block of
+ * its own, so it needs a tighter bottom margin than the 64px block rhythm.
+ */
+export function Prose({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  return <p className={`mb-kit-lg max-w-3xl text-kit-body leading-relaxed text-gray-700 ${className}`}>{children}</p>;
 }

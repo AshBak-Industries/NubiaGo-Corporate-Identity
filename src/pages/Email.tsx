@@ -174,7 +174,7 @@ export function EmailPage() {
         );
       })}
 
-      <div className="mb-14 border-l-2 border-brand-gold bg-gray-50 px-5 py-4 text-[13px] leading-relaxed text-gray-700">
+      <div className="mb-kit-3xl border-l-2 border-brand-gold bg-gray-50 px-5 py-4 text-[13px] leading-relaxed text-gray-700">
         <strong className="font-semibold text-ink">Implementation.</strong> Copy the HTML and paste it into the
         signature editor, or import the downloaded <code className="text-[12px]">.html</code> file. Wordmarks are
         Outlook-safe text (Arial stack) — never paste a screenshot of a signature.
@@ -346,7 +346,7 @@ export function EmailPage() {
       })}
 
       <GroupLabel note="ESP QA before send">Client notes</GroupLabel>
-      <div className="mb-14 overflow-hidden border border-gray-200">
+      <div className="mb-kit-3xl overflow-hidden border border-gray-200">
         <table className="w-full border-collapse text-[12px]">
           <thead>
             <tr className="border-b-2 border-brand bg-gray-50 text-left text-[10px] uppercase tracking-[0.12em] text-gray-500">

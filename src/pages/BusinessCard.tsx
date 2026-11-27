@@ -51,7 +51,7 @@ export function BusinessCardPage() {
         <div key={set.id} className="mb-4">
           <GroupLabel note={set.concept}>{set.title}</GroupLabel>
 
-          <div className="mb-10 border border-gray-200 bg-gray-50 px-4 py-6 print:hidden">
+          <div className="mb-kit-xl border border-gray-200 bg-gray-50 px-4 py-6 print:hidden">
             <p className="mb-4 text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500">
               Duplex flip · handoff preview
             </p>

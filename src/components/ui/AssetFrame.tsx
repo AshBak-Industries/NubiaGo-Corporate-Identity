@@ -99,10 +99,10 @@ export function AssetFrame({
   ];
 
   return (
-    <section className="mb-16" aria-label={title}>
-      <div className="mb-4 flex flex-col gap-3 border-b border-gray-200 pb-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0 flex-1 space-y-2">
-          <h3 className="text-[16px] font-semibold tracking-[-0.015em] text-ink">{title}</h3>
+    <section className="mb-kit-3xl" aria-label={title}>
+      <div className="mb-kit-md flex flex-col gap-kit-sm border-b border-gray-200 pb-kit-md sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0 flex-1 space-y-kit-2xs">
+          <h3 className="text-kit-title font-semibold text-ink">{title}</h3>
           <p className="break-all font-mono text-[11px] font-medium tracking-[-0.01em] text-gray-500">
             {fileName}
             {htmlOnly ? ' · HTML' : ''}

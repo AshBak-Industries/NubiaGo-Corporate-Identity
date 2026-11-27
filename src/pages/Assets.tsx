@@ -114,7 +114,7 @@ export function AssetsPage() {
       <GroupLabel note="Required for commercial redistribution of Unsplash photography">
         Photography attribution ledger
       </GroupLabel>
-      <div className="mb-14 overflow-hidden border border-gray-200">
+      <div className="mb-kit-3xl overflow-hidden border border-gray-200">
         <table className="w-full border-collapse text-[12px]">
           <thead>
             <tr className="border-b-2 border-brand bg-gray-50 text-left text-[10px] uppercase tracking-[0.12em] text-gray-500">
@@ -151,7 +151,7 @@ export function AssetsPage() {
       </div>
 
       <GroupLabel note="Zip packs for design and marketing handoff">Download packs</GroupLabel>
-      <div className="mb-14 space-y-3 border border-gray-200 bg-gray-50 px-5 py-4">
+      <div className="mb-kit-3xl space-y-3 border border-gray-200 bg-gray-50 px-5 py-4">
         <div className="flex flex-wrap items-center gap-2">
           <Button
             type="button"
@@ -308,7 +308,7 @@ export function AssetsPage() {
       </AssetFrame>
 
       <GroupLabel note="What each asset actually exports">Export requirements</GroupLabel>
-      <div className="mb-14 overflow-hidden border border-gray-200">
+      <div className="mb-kit-3xl overflow-hidden border border-gray-200">
         <table className="w-full border-collapse text-[13px]">
           <thead>
             <tr className="bg-brand text-left text-white">
@@ -333,13 +333,13 @@ export function AssetsPage() {
         at the dpi in <code className="text-[12px]">formats.ts</code> — never from the on-screen preview. PDF pages are
         sized in millimetres via pdf-lib.
       </div>
-      <div className="mb-14 border-l-2 bg-brand-secondary px-5 py-4 text-[13px] leading-relaxed text-gray-700">
+      <div className="mb-kit-3xl border-l-2 bg-brand-secondary px-5 py-4 text-[13px] leading-relaxed text-gray-700">
         <strong className="font-semibold text-ink">Colour.</strong> Kit files are sRGB. For offset or digital print,
         convert to CMYK offline using Brand System values and add bleed / crop marks in your press workflow.
       </div>
 
       <GroupLabel note="Every asset in this kit carries its own file name">File organisation</GroupLabel>
-      <div className="mb-10 border border-gray-200">
+      <div className="mb-kit-xl border border-gray-200">
         <div className="border-b border-gray-200 bg-gray-50 px-5 py-3 text-[12px] font-semibold text-ink">
           {rootFolder}/
         </div>

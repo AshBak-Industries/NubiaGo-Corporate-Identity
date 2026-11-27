@@ -20,7 +20,7 @@ export function SectionTabs({ tabs, active, onChange, className = '' }: SectionT
     <div
       role="tablist"
       aria-label="Section filters"
-      className={`mb-8 flex gap-1 overflow-x-auto border-b border-gray-200 pb-px print:hidden ${className}`}
+      className={`mb-kit-lg flex gap-kit-2xs overflow-x-auto border-b border-gray-200 pb-px print:hidden ${className}`}
     >
       {tabs.map((tab) => {
         const isActive = tab.id === active;

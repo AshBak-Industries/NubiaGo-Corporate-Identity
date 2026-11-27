@@ -215,7 +215,7 @@ export function BrandSystemPage() {
         <LockupMatrix />
       </AssetFrame>
 
-      <div className="mb-10 grid gap-8 md:grid-cols-3">
+      <div className="mb-kit-xl grid gap-8 md:grid-cols-3">
         <div className="border border-gray-200 p-6">
           <h3 className="text-[13px] font-semibold text-ink">Clear space</h3>
           <p className="mt-1.5 text-[13px] leading-relaxed text-gray-700">
@@ -273,11 +273,11 @@ export function BrandSystemPage() {
       </div>
 
       <GroupLabel note="Brand palette from active guidelines">Colour system</GroupLabel>
-      <div className="mb-10">
+      <div className="mb-kit-xl">
         <h3 className="mb-3 text-[13px] font-semibold text-ink">Brand colours</h3>
         <SwatchGrid colors={colors} />
       </div>
-      <div className="mb-10">
+      <div className="mb-kit-xl">
         <h3 className="mb-3 text-[13px] font-semibold text-ink">Semantic colours</h3>
         <SwatchGrid colors={[
           { name: 'Success', hex: '#22C55E', rgb: '34, 197, 94', cmyk: '83 / 0 / 52 / 23' },
@@ -288,7 +288,7 @@ export function BrandSystemPage() {
       </div>
 
       <GroupLabel note="Inter Tight · weights 400 / 500 / 600 / 700">Typography</GroupLabel>
-      <div className="mb-10 space-y-4">
+      <div className="mb-kit-xl space-y-4">
         {[
           { label: 'Display', size: '48px', weight: 700, tracking: '-0.03em' },
           { label: 'Heading 1', size: '36px', weight: 700, tracking: '-0.02em' },
@@ -309,7 +309,7 @@ export function BrandSystemPage() {
       </div>
 
       <GroupLabel note="8 px base · consistent multiples">Spacing scale</GroupLabel>
-      <div className="mb-10 flex items-end gap-4">
+      <div className="mb-kit-xl flex items-end gap-4">
         {spacingScale.map((s) => (
           <div key={s.label} className="flex flex-col items-center gap-2">
             <div className="bg-brand" style={{ width: s.value, height: s.value }} />
@@ -319,7 +319,7 @@ export function BrandSystemPage() {
       </div>
 
       <GroupLabel note="Professional · approachable · trustworthy · empowering">Voice & tone</GroupLabel>
-      <div className="mb-10 grid gap-4 md:grid-cols-2">
+      <div className="mb-kit-xl grid gap-4 md:grid-cols-2">
         {[
           { title: 'Professional', body: 'Precise, clear, meaningful language' },
           { title: 'Approachable', body: 'Warm, welcoming, accessible' },
@@ -334,7 +334,7 @@ export function BrandSystemPage() {
       </div>
 
       <GroupLabel note="Company details from brand data">Company info</GroupLabel>
-      <div className="mb-10 border border-gray-200 bg-gray-50 p-6">
+      <div className="mb-kit-xl border border-gray-200 bg-gray-50 p-6">
         <div className="grid gap-4 md:grid-cols-2">
           <div>
             <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">Name</div>

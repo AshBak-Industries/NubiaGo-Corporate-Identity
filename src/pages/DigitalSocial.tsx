@@ -70,7 +70,7 @@ export function DigitalPostsSection() {
   return (
     <>
       <GroupLabel note="1200 × 627 · 1080 × 1080">Feed & LinkedIn posts</GroupLabel>
-      <div className="mb-10 grid gap-px bg-gray-200 sm:grid-cols-3">
+      <div className="mb-kit-xl grid gap-px bg-gray-200 sm:grid-cols-3">
         {[
           ['Link post', '1200 × 627 px'],
           ['Feed post', '1080 × 1080 px'],
