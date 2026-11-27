@@ -1,4 +1,4 @@
-import { PageHeader, GroupLabel } from '@/components/ui/PageHeader';
+import { PageHeader, GroupLabel, Prose } from '@/components/ui/PageHeader';
 import { AssetFrame } from '@/components/ui/AssetFrame';
 import { Logo } from '@/components/brand/Logo';
 import { BrandMark, BrandMarkApp, BrandMarkAppPrimary } from '@/components/brand/BrandMark';
@@ -19,18 +19,15 @@ function SwatchGrid({
   colors: { name: string; hex: string; rgb: string; cmyk: string; onDark?: boolean }[];
 }) {
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="grid grid-cols-2 gap-kit-sm">
       {colors.map((c) => (
         <div key={c.name} className="border border-gray-200">
-          <div
-            className="h-20 w-full"
-            style={{ backgroundColor: c.hex, opacity: c.onDark ? 1 : 1 }}
-          />
-          <div className="bg-white px-3 py-2">
-            <div className="text-[12px] font-semibold text-ink">{c.name}</div>
-            <div className="text-[11px] text-gray-500">{c.hex}</div>
-            <div className="text-[10px] text-gray-400">{c.rgb}</div>
-            <div className="text-[10px] text-gray-400">{c.cmyk}</div>
+          <div className="h-20 w-full" style={{ backgroundColor: c.hex }} />
+          <div className="space-y-kit-2xs bg-white px-kit-sm py-kit-xs">
+            <div className="text-kit-small font-semibold text-ink">{c.name}</div>
+            <div className="text-kit-meta text-gray-500">{c.hex}</div>
+            <div className="text-kit-eyebrow text-gray-400">{c.rgb}</div>
+            <div className="text-kit-eyebrow text-gray-400">{c.cmyk}</div>
           </div>
         </div>
       ))}
@@ -106,7 +103,7 @@ export function BrandSystemPage() {
       </AssetFrame>
 
       <GroupLabel note={isAshBak ? 'Wordmark mark' : 'Official icon · n + gold tittle'}>Brand mark</GroupLabel>
-      <p className="mb-6 max-w-3xl text-[13px] leading-relaxed text-gray-700">
+      <Prose>
         {isAshBak ? (
           <>
             The {company.name} brand is a text-only wordmark: lowercase &quot;{wordmark}&quot; in {weightLabel}.
@@ -119,7 +116,7 @@ export function BrandSystemPage() {
             favicons, PWA and store artwork only. Do not redraw or recolour the icon.
           </>
         )}
-      </p>
+      </Prose>
       <AssetFrame
         title="Brand Mark — On Light"
         fileName={`${prefix}_Mark_OnLight`}
@@ -215,42 +212,42 @@ export function BrandSystemPage() {
         <LockupMatrix />
       </AssetFrame>
 
-      <div className="mb-kit-xl grid gap-8 md:grid-cols-3">
-        <div className="border border-gray-200 p-6">
-          <h3 className="text-[13px] font-semibold text-ink">Clear space</h3>
-          <p className="mt-1.5 text-[13px] leading-relaxed text-gray-700">
+      <div className="mb-kit-xl grid gap-kit-lg md:grid-cols-3">
+        <div className="border border-gray-200 p-kit-lg">
+          <h3 className="text-kit-body font-semibold text-ink">Clear space</h3>
+          <p className="mt-kit-2xs text-kit-body leading-relaxed text-gray-700">
             Keep clear space equal to the height of the lowercase "a" on all four sides. Nothing — type, rules, images
             or page edges — enters this zone.
           </p>
-          <div className="mt-5 flex justify-center bg-gray-50 p-6">
-            <div className="relative border border-dashed border-brand-secondary p-5">
+          <div className="mt-kit-lg flex justify-center bg-gray-50 p-kit-lg">
+            <div className="relative border border-dashed border-brand-secondary p-kit-md">
               <Logo size={26} />
             </div>
           </div>
         </div>
-        <div className="border border-gray-200 p-6">
-          <h3 className="text-[13px] font-semibold text-ink">Minimum size</h3>
-          <p className="mt-1.5 text-[13px] leading-relaxed text-gray-700">
+        <div className="border border-gray-200 p-kit-lg">
+          <h3 className="text-kit-body font-semibold text-ink">Minimum size</h3>
+          <p className="mt-kit-2xs text-kit-body leading-relaxed text-gray-700">
             14 px on screen and 12 mm wide in print. Below this the counters in "g" and "a" begin to close on press.
           </p>
-          <div className="mt-5 flex items-end justify-center gap-6 bg-gray-50 p-6">
+          <div className="mt-kit-lg flex items-end justify-center gap-kit-lg bg-gray-50 p-kit-lg">
             <div className="text-center">
               <Logo size={14} />
-              <div className="mt-3 text-[10px] text-gray-500">14 px · minimum</div>
+              <div className="mt-kit-sm text-kit-eyebrow text-gray-500">14 px · minimum</div>
             </div>
             <div className="text-center">
               <Logo size={26} />
-              <div className="mt-3 text-[10px] text-gray-500">26 px · documents</div>
+              <div className="mt-kit-sm text-kit-eyebrow text-gray-500">26 px · documents</div>
             </div>
           </div>
         </div>
-        <div className="border border-gray-200 p-6">
-          <h3 className="text-[13px] font-semibold text-ink">Backgrounds</h3>
-          <p className="mt-1.5 text-[13px] leading-relaxed text-gray-700">
+        <div className="border border-gray-200 p-kit-lg">
+          <h3 className="text-kit-body font-semibold text-ink">Backgrounds</h3>
+          <p className="mt-kit-2xs text-kit-body leading-relaxed text-gray-700">
             Permitted on White, Light Gray, Gray 50 and Primary. On photography, place the reversed wordmark only over a
             calm, dark area.
           </p>
-          <ul className="mt-5 space-y-2 text-[12px] text-gray-700">
+          <ul className="mt-kit-lg space-y-kit-xs text-kit-small text-gray-700">
             {[
             { ok: true, label: 'Reversed wordmark on Primary' },
             { ok: true, label: 'Wordmark on Light Gray' },
@@ -259,7 +256,7 @@ export function BrandSystemPage() {
             { ok: false, label: 'Re-lettered, outlined or stretched wordmark' },
             { ok: false, label: 'Locking the wordmark under another element' }].
             map((rule) =>
-              <li key={rule.label} className="flex items-center gap-2">
+              <li key={rule.label} className="flex items-center gap-kit-xs">
                 <span className={rule.ok ? 'text-brand' : 'text-state-error'}>
                   {rule.ok ? '✓' : '✗'}
                 </span>
@@ -274,11 +271,11 @@ export function BrandSystemPage() {
 
       <GroupLabel note="Brand palette from active guidelines">Colour system</GroupLabel>
       <div className="mb-kit-xl">
-        <h3 className="mb-3 text-[13px] font-semibold text-ink">Brand colours</h3>
+        <h3 className="mb-kit-sm text-kit-body font-semibold text-ink">Brand colours</h3>
         <SwatchGrid colors={colors} />
       </div>
       <div className="mb-kit-xl">
-        <h3 className="mb-3 text-[13px] font-semibold text-ink">Semantic colours</h3>
+        <h3 className="mb-kit-sm text-kit-body font-semibold text-ink">Semantic colours</h3>
         <SwatchGrid colors={[
           { name: 'Success', hex: '#22C55E', rgb: '34, 197, 94', cmyk: '83 / 0 / 52 / 23' },
           { name: 'Warning', hex: '#F59E0B', rgb: '245, 158, 11', cmyk: '0 / 36 / 96 / 4' },
@@ -288,7 +285,7 @@ export function BrandSystemPage() {
       </div>
 
       <GroupLabel note="Inter Tight · weights 400 / 500 / 600 / 700">Typography</GroupLabel>
-      <div className="mb-kit-xl space-y-4">
+      <div className="mb-kit-xl space-y-kit-md">
         {[
           { label: 'Display', size: '48px', weight: 700, tracking: '-0.03em' },
           { label: 'Heading 1', size: '36px', weight: 700, tracking: '-0.02em' },
@@ -298,67 +295,70 @@ export function BrandSystemPage() {
           { label: 'Small', size: '14px', weight: 400, tracking: '0' },
           { label: 'Caption', size: '11px', weight: 500, tracking: '0.08em' }
         ].map((t) => (
-          <div key={t.label} className="flex items-end gap-6 border-b border-gray-200 pb-4">
-            <span className="w-28 shrink-0 text-[12px] font-semibold text-gray-500 uppercase">{t.label}</span>
-            <span className="text-[28px] font-semibold text-ink" style={{ fontWeight: t.weight, letterSpacing: t.tracking }}>
+          <div key={t.label} className="flex items-end gap-kit-lg border-b border-gray-200 pb-kit-md">
+            <span className="w-28 shrink-0 text-kit-small font-semibold uppercase text-gray-500">{t.label}</span>
+            <span
+              className="font-semibold text-ink"
+              style={{ fontSize: t.size, fontWeight: t.weight, letterSpacing: t.tracking }}
+            >
               Abc
             </span>
-            <span className="text-[12px] text-gray-500">{t.size} · {t.weight} · {t.tracking}</span>
+            <span className="text-kit-small text-gray-500">{t.size} · {t.weight} · {t.tracking}</span>
           </div>
         ))}
       </div>
 
       <GroupLabel note="8 px base · consistent multiples">Spacing scale</GroupLabel>
-      <div className="mb-kit-xl flex items-end gap-4">
+      <div className="mb-kit-xl flex items-end gap-kit-md">
         {spacingScale.map((s) => (
-          <div key={s.label} className="flex flex-col items-center gap-2">
+          <div key={s.label} className="flex flex-col items-center gap-kit-xs">
             <div className="bg-brand" style={{ width: s.value, height: s.value }} />
-            <span className="text-[10px] text-gray-500">{s.label}</span>
+            <span className="text-kit-eyebrow text-gray-500">{s.label}</span>
           </div>
         ))}
       </div>
 
       <GroupLabel note="Professional · approachable · trustworthy · empowering">Voice & tone</GroupLabel>
-      <div className="mb-kit-xl grid gap-4 md:grid-cols-2">
+      <div className="mb-kit-xl grid gap-kit-md md:grid-cols-2">
         {[
           { title: 'Professional', body: 'Precise, clear, meaningful language' },
           { title: 'Approachable', body: 'Warm, welcoming, accessible' },
           { title: 'Trustworthy', body: 'Honest, transparent, reliable' },
           { title: 'Empowering', body: 'Inspiring action, creating possibilities' }
         ].map((v) => (
-          <div key={v.title} className="border border-gray-200 p-6">
-            <h4 className="text-[13px] font-semibold text-ink">{v.title}</h4>
-            <p className="mt-1.5 text-[13px] text-gray-700">{v.body}</p>
+          <div key={v.title} className="border border-gray-200 p-kit-lg">
+            <h4 className="text-kit-body font-semibold text-ink">{v.title}</h4>
+            <p className="mt-kit-2xs text-kit-body text-gray-700">{v.body}</p>
           </div>
         ))}
       </div>
 
       <GroupLabel note="Company details from brand data">Company info</GroupLabel>
-      <div className="mb-kit-xl border border-gray-200 bg-gray-50 p-6">
-        <div className="grid gap-4 md:grid-cols-2">
+      <div className="mb-kit-xl border border-gray-200 bg-gray-50 p-kit-lg">
+        <div className="grid gap-kit-md md:grid-cols-2">
           <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">Name</div>
-            <div className="text-[14px] text-ink">{company.name}</div>
+            <div className="text-kit-eyebrow font-semibold uppercase text-gray-500">Name</div>
+            <div className="text-kit-item text-ink">{company.name}</div>
           </div>
           <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">Legal name</div>
-            <div className="text-[14px] text-ink">{company.legalName}</div>
+            <div className="text-kit-eyebrow font-semibold uppercase text-gray-500">Legal name</div>
+            <div className="text-kit-item text-ink">{company.legalName}</div>
           </div>
           <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">Positioning</div>
-            <div className="text-[14px] text-ink">{company.positioning}</div>
+            <div className="text-kit-eyebrow font-semibold uppercase text-gray-500">Positioning</div>
+            <div className="text-kit-item text-ink">{company.positioning}</div>
           </div>
           <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">Website</div>
-            <div className="text-[14px] text-ink">{company.website}</div>
+            <div className="text-kit-eyebrow font-semibold uppercase text-gray-500">Website</div>
+            <div className="text-kit-item text-ink">{company.website}</div>
           </div>
           <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">Email</div>
-            <div className="text-[14px] text-ink">{company.email}</div>
+            <div className="text-kit-eyebrow font-semibold uppercase text-gray-500">Email</div>
+            <div className="text-kit-item text-ink">{company.email}</div>
           </div>
           <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">LinkedIn</div>
-            <div className="text-[14px] text-ink">{company.linkedin}</div>
+            <div className="text-kit-eyebrow font-semibold uppercase text-gray-500">LinkedIn</div>
+            <div className="text-kit-item text-ink">{company.linkedin}</div>
           </div>
         </div>
       </div>

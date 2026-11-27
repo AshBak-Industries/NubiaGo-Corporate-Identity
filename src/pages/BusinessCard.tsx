@@ -34,25 +34,25 @@ export function BusinessCardPage() {
         specs={['3.5 × 2 in · 300 dpi', '9 duplex sets', '18 bleed faces']}
       />
 
-      <div className="mb-12 grid gap-px bg-gray-200 sm:grid-cols-3">
+      <div className="mb-kit-xl grid gap-px bg-gray-200 sm:grid-cols-3">
         {[
           ['Trim', '3.5 × 2 in · 88.9 × 50.8 mm'],
           ['Export', `${formats.card.exportWidth} × ${formats.card.exportHeight} px · 300 dpi`],
           ['Bleed', '94.9 × 56.8 mm · all 18 faces']
         ].map(([label, value]) => (
-          <div key={label} className="bg-gray-50 px-5 py-4">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">{label}</div>
-            <div className="mt-1 text-[14px] font-medium text-ink">{value}</div>
+          <div key={label} className="bg-gray-50 px-kit-lg py-kit-md">
+            <div className="text-kit-eyebrow font-semibold uppercase text-gray-500">{label}</div>
+            <div className="mt-kit-2xs text-kit-item font-medium text-ink">{value}</div>
           </div>
         ))}
       </div>
 
       {businessCardSets.map((set) => (
-        <div key={set.id} className="mb-4">
+        <div key={set.id}>
           <GroupLabel note={set.concept}>{set.title}</GroupLabel>
 
-          <div className="mb-kit-xl border border-gray-200 bg-gray-50 px-4 py-6 print:hidden">
-            <p className="mb-4 text-center text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500">
+          <div className="mb-kit-xl border border-gray-200 bg-gray-50 px-kit-lg py-kit-lg print:hidden">
+            <p className="mb-kit-md text-center text-kit-eyebrow font-semibold uppercase text-gray-500">
               Duplex flip · handoff preview
             </p>
             <DuplexPreview

@@ -86,6 +86,7 @@ export default {
         'kit-meta': ['11px', { lineHeight: '1.5' }],
         'kit-small': ['12px', { lineHeight: '1.5' }],
         'kit-body': ['13px', { lineHeight: '1.65' }],
+        'kit-item': ['14px', { lineHeight: '1.45' }],
         'kit-lead': ['15px', { lineHeight: '1.6' }],
         'kit-title': ['16px', { lineHeight: '1.4', letterSpacing: '-0.015em' }],
         'kit-h1': ['clamp(28px, 4vw, 40px)', { lineHeight: '1.08', letterSpacing: '-0.03em' }]

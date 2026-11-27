@@ -1,6 +1,6 @@
 import { DownloadIcon, Loader2Icon } from 'lucide-react';
 import { useState } from 'react';
-import { PageHeader, GroupLabel } from '../components/ui/PageHeader';
+import { PageHeader, GroupLabel, Prose } from '../components/ui/PageHeader';
 import { AssetFrame } from '../components/ui/AssetFrame';
 import { Button } from '@/components/ui/button';
 import { Logo, BrandRule } from '../components/brand/Logo';
@@ -67,12 +67,12 @@ export function AssetsPage() {
       <GroupLabel note={company.name === 'NubiaGo' ? 'Official icon · Icon Blue field' : 'Wordmark on Primary field'}>
         Favicon & app icons
       </GroupLabel>
-      <p className="mb-6 max-w-3xl text-[13px] leading-relaxed text-gray-700">
+      <Prose>
         {company.name === 'NubiaGo' ? (
           <>
             Use the official NubiaGo icon (Icon Blue · white “n” · gold tittle) for browsers, PWA and app stores.
-            SVG masters live in <code className="text-[12px]">/brand/icon/</code> and{' '}
-            <code className="text-[12px]">/favicon.svg</code>. The wordmark remains the logo for documents and marketing.
+            SVG masters live in <code className="text-kit-small">/brand/icon/</code> and{' '}
+            <code className="text-kit-small">/favicon.svg</code>. The wordmark remains the logo for documents and marketing.
           </>
         ) : (
           <>
@@ -80,7 +80,7 @@ export function AssetsPage() {
             Export PNG at each size below. The wordmark remains the logo for documents and marketing.
           </>
         )}
-      </p>
+      </Prose>
       {faviconDefs.map(({ id, title, file, artboard, Component }) => (
         <AssetFrame
           key={id}
@@ -115,20 +115,20 @@ export function AssetsPage() {
         Photography attribution ledger
       </GroupLabel>
       <div className="mb-kit-3xl overflow-hidden border border-gray-200">
-        <table className="w-full border-collapse text-[12px]">
+        <table className="w-full border-collapse text-kit-small">
           <thead>
-            <tr className="border-b-2 border-brand bg-gray-50 text-left text-[10px] uppercase tracking-[0.12em] text-gray-500">
-              <th className="px-4 py-2.5 font-medium">File</th>
-              <th className="px-4 py-2.5 font-medium">Credit</th>
-              <th className="px-4 py-2.5 font-medium">Source</th>
+            <tr className="border-b-2 border-brand bg-gray-50 text-left text-kit-eyebrow uppercase text-gray-500">
+              <th className="px-kit-md py-kit-sm font-medium">File</th>
+              <th className="px-kit-md py-kit-sm font-medium">Credit</th>
+              <th className="px-kit-md py-kit-sm font-medium">Source</th>
             </tr>
           </thead>
           <tbody>
             {unsplashCredits.map((row) => (
               <tr key={row.file} className="border-b border-gray-200">
-                <td className="px-4 py-2.5 font-medium text-ink">{row.file}</td>
-                <td className="px-4 py-2.5 text-gray-700">{row.credit}</td>
-                <td className="px-4 py-2.5">
+                <td className="px-kit-md py-kit-sm font-medium text-ink">{row.file}</td>
+                <td className="px-kit-md py-kit-sm text-gray-700">{row.credit}</td>
+                <td className="px-kit-md py-kit-sm">
                   <a
                     href={row.url}
                     target="_blank"
@@ -142,17 +142,17 @@ export function AssetsPage() {
             ))}
           </tbody>
         </table>
-        <p className="border-t border-gray-200 bg-gray-50 px-4 py-3 text-[11px] leading-relaxed text-gray-500">
+        <p className="border-t border-gray-200 bg-gray-50 px-kit-md py-kit-sm text-kit-meta leading-relaxed text-gray-500">
           Studio heroes (
-          <code className="text-[11px]">{`${isAshBak ? 'ashbak' : 'nubiago'}-hero-*.png`}</code>) are
+          <code className="text-kit-meta">{`${isAshBak ? 'ashbak' : 'nubiago'}-hero-*.png`}</code>) are
           kit-generated campaign assets.
           Confirm Unsplash license terms for your redistribution channel before external publication.
         </p>
       </div>
 
       <GroupLabel note="Zip packs for design and marketing handoff">Download packs</GroupLabel>
-      <div className="mb-kit-3xl space-y-3 border border-gray-200 bg-gray-50 px-5 py-4">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="mb-kit-3xl space-y-kit-sm border border-gray-200 bg-gray-50 px-kit-lg py-kit-md">
+        <div className="flex flex-wrap items-center gap-kit-xs">
           <Button
             type="button"
             onClick={() =>
@@ -215,11 +215,11 @@ export function AssetsPage() {
             QR pack
           </Button>
         </div>
-        <p className="text-[13px] text-gray-700">
+        <p className="text-kit-body text-gray-700">
           Master kit builds the {rootFolder} folder tree with logos, all 13 email signatures (HTML), social masters,
           icon sheet and company JSON. Section READMEs point to per-artboard PNG/PDF downloads for A4 templates.
         </p>
-        {packError ? <p className="text-[12px] text-state-error">{packError}</p> : null}
+        {packError ? <p className="text-kit-small text-state-error">{packError}</p> : null}
       </div>
 
       <GroupLabel note="Lucide line icons · 1.5 px stroke · 24 px grid">Icon system</GroupLabel>
@@ -309,54 +309,54 @@ export function AssetsPage() {
 
       <GroupLabel note="What each asset actually exports">Export requirements</GroupLabel>
       <div className="mb-kit-3xl overflow-hidden border border-gray-200">
-        <table className="w-full border-collapse text-[13px]">
+        <table className="w-full border-collapse text-kit-body">
           <thead>
             <tr className="bg-brand text-left text-white">
-              <th className="px-4 py-3 font-semibold">Asset family</th>
-              <th className="px-4 py-3 font-semibold">Formats</th>
-              <th className="px-4 py-3 font-semibold">Production note</th>
+              <th className="px-kit-md py-kit-sm font-semibold">Asset family</th>
+              <th className="px-kit-md py-kit-sm font-semibold">Formats</th>
+              <th className="px-kit-md py-kit-sm font-semibold">Production note</th>
             </tr>
           </thead>
           <tbody>
             {exportMatrix.map((row, index) => (
               <tr key={row[0]} className={index % 2 === 1 ? 'bg-gray-50' : 'bg-white'}>
-                <td className="border-b border-gray-200 px-4 py-3 font-medium text-ink">{row[0]}</td>
-                <td className="border-b border-gray-200 px-4 py-3 text-gray-700">{row[1]}</td>
-                <td className="border-b border-gray-200 px-4 py-3 text-gray-500">{row[2]}</td>
+                <td className="border-b border-gray-200 px-kit-md py-kit-sm font-medium text-ink">{row[0]}</td>
+                <td className="border-b border-gray-200 px-kit-md py-kit-sm text-gray-700">{row[1]}</td>
+                <td className="border-b border-gray-200 px-kit-md py-kit-sm text-gray-500">{row[2]}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <div className="mb-8 border-l-2 bg-brand-secondary px-5 py-4 text-[13px] leading-relaxed text-gray-700">
+      <div className="mb-kit-md border-l-2 bg-brand-secondary px-kit-lg py-kit-md text-kit-body leading-relaxed text-gray-700">
         <strong className="font-semibold text-ink">Resolution.</strong> Raster exports render from the unscaled artboard
-        at the dpi in <code className="text-[12px]">formats.ts</code> — never from the on-screen preview. PDF pages are
+        at the dpi in <code className="text-kit-small">formats.ts</code> — never from the on-screen preview. PDF pages are
         sized in millimetres via pdf-lib.
       </div>
-      <div className="mb-kit-3xl border-l-2 bg-brand-secondary px-5 py-4 text-[13px] leading-relaxed text-gray-700">
+      <div className="mb-kit-3xl border-l-2 bg-brand-secondary px-kit-lg py-kit-md text-kit-body leading-relaxed text-gray-700">
         <strong className="font-semibold text-ink">Colour.</strong> Kit files are sRGB. For offset or digital print,
         convert to CMYK offline using Brand System values and add bleed / crop marks in your press workflow.
       </div>
 
       <GroupLabel note="Every asset in this kit carries its own file name">File organisation</GroupLabel>
       <div className="mb-kit-xl border border-gray-200">
-        <div className="border-b border-gray-200 bg-gray-50 px-5 py-3 text-[12px] font-semibold text-ink">
+        <div className="border-b border-gray-200 bg-gray-50 px-kit-lg py-kit-sm text-kit-small font-semibold text-ink">
           {rootFolder}/
         </div>
         <ul className="divide-y divide-gray-200">
           {navigation
             .filter((item) => isAshBak || item.path !== '/business-plan')
             .map((item) => (
-              <li key={item.folder} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 px-5 py-3">
+              <li key={item.folder} className="flex flex-wrap items-baseline gap-x-kit-md gap-y-kit-2xs px-kit-lg py-kit-sm">
                 <span className="w-56 shrink-0 font-mono text-brand">{item.folder}/</span>
-                <span className="text-[13px] text-gray-700">{item.description}</span>
+                <span className="text-kit-body text-gray-700">{item.description}</span>
               </li>
             ))}
         </ul>
       </div>
-      <p className="text-[13px] leading-relaxed text-gray-500">
+      <p className="text-kit-body leading-relaxed text-gray-500">
         File names follow{' '}
-        <span className="font-mono text-[12px] text-gray-700">{prefix}_[Asset]_[Variant]</span> — the same name
+        <span className="font-mono text-kit-small text-gray-700">{prefix}_[Asset]_[Variant]</span> — the same name
         shown on every asset card in this kit.
       </p>
     </>
