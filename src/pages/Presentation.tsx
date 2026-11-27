@@ -339,20 +339,20 @@ export function PresentationPage() {
         specs={['16:9 · 1280 × 720', '27 layouts', 'Thumbnail rail']}
       />
 
-      <div className="mb-12 grid gap-px bg-gray-200 sm:grid-cols-3">
+      <div className="mb-kit-xl grid gap-px bg-gray-200 sm:grid-cols-3">
         {[
           ['Artboard', '1280 × 720 px · 16:9'],
           ['Margins', '64 px on all sides'],
           ['Heading block', 'Eyebrow 12 px · Title 34 px · Lead 15 px']
         ].map(([label, value]) => (
-          <div key={label} className="bg-gray-50 px-5 py-4">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">{label}</div>
-            <div className="mt-1 text-[14px] font-medium text-ink">{value}</div>
+          <div key={label} className="bg-gray-50 px-kit-lg py-kit-md">
+            <div className="text-kit-eyebrow font-semibold uppercase text-gray-500">{label}</div>
+            <div className="mt-kit-2xs text-kit-item font-medium text-ink">{value}</div>
           </div>
         ))}
       </div>
 
-      <div className="mb-8 flex flex-wrap items-center gap-3 border border-gray-200 bg-gray-50 px-5 py-4 print:hidden">
+      <div className="mb-kit-xl flex flex-wrap items-center gap-kit-xs border border-gray-200 bg-gray-50 px-kit-lg py-kit-md print:hidden">
         <Button type="button" onClick={downloadDeck} disabled={deckBusy}>
           {deckBusy ? <Loader2Icon className="animate-spin" strokeWidth={1.5} /> : <DownloadIcon strokeWidth={1.5} />}
           {deckBusy && deckProgress ? deckProgress : selected.size > 0 ? `PDF selected (${selected.size})` : 'Download deck PDF'}
@@ -372,11 +372,11 @@ export function PresentationPage() {
         <Button type="button" variant="ghost" size="sm" onClick={clearSelection} disabled={deckBusy || selected.size === 0}>
           Clear
         </Button>
-        <p className="text-[13px] text-gray-700">
+        <p className="text-kit-body text-gray-700">
           Tick slides in the rail for a subset. PDF uses selection when set; otherwise all 27. PNG ZIP requires a
           selection.
         </p>
-        {deckError ? <p className="w-full text-[12px] text-state-error">{deckError}</p> : null}
+        {deckError ? <p className="w-full text-kit-small text-state-error">{deckError}</p> : null}
       </div>
 
       <div
@@ -398,13 +398,13 @@ export function PresentationPage() {
 
       <GroupLabel note="PNG per slide · deck PDF above">Slide layouts</GroupLabel>
 
-      <div className="lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-8">
+      <div className="lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-kit-xl">
         <aside
           ref={railRef}
-          className="mb-6 max-h-[40vh] overflow-y-auto border border-gray-200 bg-gray-50 p-2 print:hidden lg:sticky lg:top-24 lg:mb-0 lg:max-h-[calc(100vh-8rem)]"
+          className="mb-kit-lg max-h-[40vh] overflow-y-auto border border-gray-200 bg-gray-50 p-kit-xs print:hidden lg:sticky lg:top-24 lg:mb-0 lg:max-h-[calc(100vh-8rem)]"
           aria-label="Slide thumbnail rail"
         >
-          <p className="mb-2 px-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">
+          <p className="mb-kit-xs px-kit-xs text-kit-eyebrow font-semibold uppercase text-gray-500">
             Deck · {slides.length}
           </p>
           <nav className="flex flex-col gap-0.5">
@@ -431,7 +431,7 @@ export function PresentationPage() {
                     type="button"
                     data-rail-index={index}
                     onClick={() => scrollToSlide(index)}
-                    className={`flex min-w-0 flex-1 items-start gap-2 px-1 py-1 text-left text-[11px] transition-colors ${
+                    className={`flex min-w-0 flex-1 items-start gap-2 px-1 py-1 text-left text-kit-meta transition-colors ${
                       active ? 'font-semibold text-ink' : 'text-gray-700 hover:text-brand'
                     }`}
                   >
