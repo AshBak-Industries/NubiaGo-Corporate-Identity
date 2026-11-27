@@ -74,7 +74,7 @@ export function DigitalPage() {
         specs={['Platform tabs', 'Lazy artboards', 'Safe-area overlays']}
       />
 
-      <div className="mb-8 grid gap-px bg-gray-200 sm:grid-cols-5">
+      <div className="mb-kit-xl grid gap-px bg-gray-200 sm:grid-cols-5">
         {[
           ['Masters', String(masterCoverDefs.length)],
           ['LinkedIn covers', String(linkedInCoverDefs.length)],
@@ -82,9 +82,9 @@ export function DigitalPage() {
           ['Profiles / highlights', String(5 + photoProfileDefs.length + highlightDefs.length)],
           ['Posts + safe', '14+']
         ].map(([label, value]) => (
-          <div key={label} className="bg-gray-50 px-5 py-4">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">{label}</div>
-            <div className="mt-1 text-[14px] font-medium text-ink">{value}</div>
+          <div key={label} className="bg-gray-50 px-kit-lg py-kit-md">
+            <div className="text-kit-eyebrow font-semibold uppercase text-gray-500">{label}</div>
+            <div className="mt-kit-2xs text-kit-item font-medium text-ink">{value}</div>
           </div>
         ))}
       </div>

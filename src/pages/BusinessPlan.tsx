@@ -93,20 +93,20 @@ export function BusinessPlanPage() {
         specs={['A4 · 300 dpi', `${pageCount} artboards`, 'AshBak only']}
       />
 
-      <div className="mb-8 grid gap-px bg-gray-200 sm:grid-cols-3">
+      <div className="mb-kit-xl grid gap-px bg-gray-200 sm:grid-cols-3">
         {[
           ['Parent', 'AshBak Industries Inc. · Delaware'],
           ['Portfolio', 'NubiaGo · Bagster'],
           ['Target', '$250M ARR · $1.25B GMV']
         ].map(([label, value]) => (
-          <div key={label} className="bg-gray-50 px-5 py-4">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gray-500">{label}</div>
-            <div className="mt-1 text-[14px] font-medium text-ink">{value}</div>
+          <div key={label} className="bg-gray-50 px-kit-lg py-kit-md">
+            <div className="text-kit-eyebrow font-semibold uppercase text-gray-500">{label}</div>
+            <div className="mt-kit-2xs text-kit-item font-medium text-ink">{value}</div>
           </div>
         ))}
       </div>
 
-      <div className="mb-kit-xl flex flex-wrap items-center gap-3 border border-gray-200 bg-gray-50 px-5 py-4 print:hidden">
+      <div className="mb-kit-xl flex flex-wrap items-center gap-kit-xs border border-gray-200 bg-gray-50 px-kit-lg py-kit-md print:hidden">
         <Button type="button" onClick={() => void downloadFullPdf()} disabled={packBusy !== null}>
           {packBusy === 'pdf' ? (
             <Loader2Icon className="animate-spin" strokeWidth={1.5} />
@@ -128,11 +128,11 @@ export function BusinessPlanPage() {
           )}
           {packBusy === 'zip' && packProgress ? packProgress : `Download all PNG (ZIP)`}
         </Button>
-        <p className="max-w-xl text-[13px] text-gray-700">
+        <p className="max-w-xl text-kit-body text-gray-700">
           Full document is A4 · 300 dpi (true mm pages via pdf-lib). Each artboard below also exports its own PNG and
           single-page PDF.
         </p>
-        {packError ? <p className="w-full text-[12px] text-state-error">{packError}</p> : null}
+        {packError ? <p className="w-full text-kit-small text-state-error">{packError}</p> : null}
       </div>
 
       {/* Off-screen true-size pages for merged export.
