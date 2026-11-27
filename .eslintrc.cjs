@@ -15,4 +15,16 @@ module.exports = {
       { allowConstantExport: true },
     ],
   },
+  overrides: [
+    {
+      // Root config and one-off Node scripts use require/process, which the
+      // browser-only env above does not provide.
+      files: ['*.cjs', '*.js', 'scripts/**/*.js', 'scripts/**/*.cjs', 'scripts/**/*.mjs'],
+      env: { node: true },
+      rules: {
+        // CommonJS is the right idiom for these Node scripts.
+        '@typescript-eslint/no-var-requires': 'off',
+      },
+    },
+  ],
 }

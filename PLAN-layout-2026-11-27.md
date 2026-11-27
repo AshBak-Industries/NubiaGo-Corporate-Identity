@@ -143,9 +143,10 @@ it, and the four undocumented keys are out of `tailwind.config.js` again.
   step per brand from the utilities Tailwind actually emitted: **16/16 match
   their pre-plan values, 0 drifts**. It exits non-zero on drift.
 - `scripts/page-shots.mjs` gained a gate (`npm run test:layout`): route
-  failures, off-scale chrome margins and leaked grey utilities now fail the
-  run. **23/23 brand-route combinations pass**, median content width 1078 px
-  (was 1042), 0 leaked grey classes.
+  failures, off-scale chrome margins, leaked grey utilities and now also
+  per-route console errors, uncaught page errors and failed requests must all
+  be empty. **23/23 brand-route combinations pass**, median content width
+  1078 px (was 1042), 0 leaked grey classes, 0 runtime faults.
 - `node scripts/bp-export-test.mjs`: 17 PDF pages, cover 2480x3508, page
   595.28x841.89 pt — unchanged.
 - `npm run build` succeeds; `eslint src` reports 0 errors / 35 warnings, all
@@ -154,17 +155,52 @@ it, and the four undocumented keys are out of `tailwind.config.js` again.
 - `npm run test:visual`: 5 stories pass.
 - Cumulative `git diff 52300c0..HEAD -- src/components` touches only
   `layout/AppShell.tsx`, `ui/AssetFrame.tsx`, `ui/PageHeader.tsx`,
-  `ui/SectionTabs.tsx`. No artboard component file changed, and the
-  `AssetFrame` edits are all in the header above `[data-artboard]` and are
-  value-preserving (`mb-kit-3xl` = old `mb-16`, `text-kit-title` = old
-  `text-[16px] tracking-[-0.015em]`).
+  `ui/SectionTabs.tsx` — spacing and class-token substitutions above
+  `[data-artboard]`, value-preserving (`mb-kit-3xl` = old `mb-16`,
+  `text-kit-title` = old `text-[16px] tracking-[-0.015em]`).
+- One line inside slide content changed after the plan closed:
+  `presentation/slidesEnterprise.tsx:332`, a React `key` only. No className, no
+  text, no style — `key` is consumed by the reconciler and never reaches the
+  DOM, so exported pixels cannot differ. Everything else inside artboards is
+  byte-identical to `52300c0`.
 - Print CSS at `.print-active` / `.asset-scale` / `.asset-clip` is untouched.
+
+## Post-plan fixes — 2026-11-28
+
+Closed the items that were still failing or unverified:
+
+- `src/utils/exportAsset.ts` — the one `tsc` error. The capitalised
+  `WebkitFontSmoothing` / `MozOsxFontSmoothing` keys are absent from lib.dom's
+  `CSSStyleDeclaration`, so they moved into a separate `as const` object with
+  the lowercase IDL spellings. Verified behaviour-neutral first: modern-screenshot
+  assigns the block with `element.style[key] = value`, and a live Chromium probe
+  returned the same `-webkit-font-smoothing: antialiased` `cssText` for both
+  spellings. **`npx tsc --noEmit` → 0 errors.**
+- `.eslintrc.cjs` — added an override giving root and `scripts/` JS a node env,
+  so `require` in `tailwind.config.js` and the codemods is defined. **`npm run
+  lint` → 0 errors / 35 warnings** (was 47 problems). The warnings are
+  pre-existing: 30 `react-refresh/only-export-components` from co-located
+  constants, 4 non-null assertions in stories, 1 `exhaustive-deps`.
+- `src/components/presentation/slidesEnterprise.tsx:332` — the new runtime gate
+  caught a real React defect: the pricing matrix keyed cells with
+  `${row[0]}-${cell}`, and the Onboarding row repeats `Included`, so two `<td>`s
+  shared a key. Now keyed by column index. Keys are not rendered, so exported
+  pixels cannot change.
+- `scripts/page-shots.mjs` — the same gate initially blamed `/email` for four
+  `SecurityError: ... localStorage ... document is sandboxed` throws. That was
+  the harness, not the kit: `addInitScript` runs in every frame, and the email
+  previews are `sandbox=""` srcdoc iframes with an opaque origin. The brand
+  write is now top-frame only.
+- `.gitignore` — `.playwright-mcp/` (browser tool output, not project source).
 
 ## Still open
 
-- `src/utils/exportAsset.ts:134` fails `tsc` (`WebkitFontSmoothing` is not in
-  `Partial<CSSStyleDeclaration>`). Present before this plan; left alone.
 - Brand-Neutral alignment of `gray-100/300/400/600` is a legitimate change but
   it moves exports, so it needs a deliberate decision and a re-baseline.
-- `npm run lint` lints `scripts/*.js` with a browser-only `env`; `require` is
-  reported as undefined there and in `tailwind.config.js`.
+- 35 eslint warnings remain, all pre-existing and all judgement calls rather
+  than defects; splitting co-located constants out of components would be churn
+  beyond this plan's scope.
+- `scripts/patch-pages.js` and `scripts/patch-pages.cjs` are spent one-off
+  codemods. Kept lint-clean rather than deleted; they can go whenever.
+- Grey parity is proven by computed-colour resolution plus a zero artboard
+  source diff, not by a pixel diff against a running pre-plan build.

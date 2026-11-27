@@ -329,7 +329,7 @@ export function PricingMatrixSlide() {
             <tr key={row[0]} className={index % 2 ? 'bg-brand-sand/60' : 'bg-white'}>
               {row.map((cell, cellIndex) => (
                 <td
-                  key={`${row[0]}-${cell}`}
+                  key={`${row[0]}-${cellIndex}`}
                   className={`border-b border-gray-200 px-4 py-3.5 ${
                     cellIndex === 0 ? 'font-semibold text-ink' : 'text-gray-700'
                   } ${cellIndex === 3 ? 'bg-brand-sand/50' : ''}`}

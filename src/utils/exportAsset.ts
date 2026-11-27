@@ -13,6 +13,17 @@ async function modernScreenshot() {
   return import('modern-screenshot');
 }
 
+/**
+ * modern-screenshot applies this object as `element.style[key] = value`, and
+ * Chromium honours either casing here. The keys are left out of lib.dom's
+ * CSSStyleDeclaration, so they are kept separate to avoid casting the whole
+ * style block.
+ */
+const FONT_SMOOTHING_STYLE = {
+  webkitFontSmoothing: 'antialiased',
+  mozOsxFontSmoothing: 'grayscale'
+} as const;
+
 async function pdfLib() {
   return import('pdf-lib');
 }
@@ -131,8 +142,7 @@ export async function capturePngBytes(
         transform: 'none',
         transformOrigin: 'top left',
         textRendering: 'geometricPrecision',
-        WebkitFontSmoothing: 'antialiased',
-        MozOsxFontSmoothing: 'grayscale'
+        ...FONT_SMOOTHING_STYLE
       }
     });
     const normalized = normalizeCanvas(canvas, spec);

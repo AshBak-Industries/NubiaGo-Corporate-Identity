@@ -24,3 +24,6 @@ artifacts
 *.njsproj
 *.sln
 *.sw?
+
+# Browser tool output
+.playwright-mcp/

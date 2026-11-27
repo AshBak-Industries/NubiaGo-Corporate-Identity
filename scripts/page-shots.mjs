@@ -98,25 +98,61 @@ async function measure(page) {
   });
 }
 
+// Localhost-only noise: dev-tooling and print artifacts, never kit code.
+const IGNORED_REQUEST = /\/(node_modules|@vite|__repl|@react-refresh)\//;
+
+async function collectRuntime(page) {
+  const state = { console: [], pageError: [], request: [] };
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') state.console.push(msg.text());
+  });
+  page.on('pageerror', (err) => state.pageError.push(String(err && err.message ? err : err)));
+  page.on('requestfailed', (req) => {
+    if (!IGNORED_REQUEST.test(req.url())) state.request.push(`${req.url()} — ${req.failure()?.errorText ?? 'failed'}`);
+  });
+  return state;
+}
+
+function resetRuntime(state) {
+  state.console.length = 0;
+  state.pageError.length = 0;
+  state.request.length = 0;
+}
+
 const report = { label, base: BASE, capturedAt: new Date().toISOString(), pages: {} };
 const browser = await chromium.launch();
 
 for (const brand of BRANDS) {
   const context = await browser.newContext({ viewport: { width: 1512, height: 1000 }, deviceScaleFactor: 1 });
   await context.addInitScript(
-    ([b]) => window.localStorage.setItem('brand-settings', JSON.stringify({ brand: b, company: {} })),
+    ([b]) => {
+      // Runs in every frame. The email previews are sandboxed srcdoc iframes with
+      // an opaque origin, where any storage access throws — only the top document
+      // needs the brand setting.
+      if (window.top !== window) return;
+      window.localStorage.setItem('brand-settings', JSON.stringify({ brand: b, company: {} }));
+    },
     [brand]
   );
   const page = await context.newPage();
+  const runtime = await collectRuntime(page);
 
   for (const [name, path] of routesFor(brand)) {
     const key = `${brand}/${name}`;
+    resetRuntime(runtime);
     try {
       await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle', timeout: 45000 });
       await revealAll(page);
       const m = await measure(page);
+      m.runtime = {
+        console: [...new Set(runtime.console)],
+        pageError: [...new Set(runtime.pageError)],
+        request: [...new Set(runtime.request)]
+      };
       report.pages[key] = m;
-      const mbInfo = `content=${m.contentWidth}px mbDistinct=${m.mbDistinct} mbSpread=${m.mbSpread}px leakedGray=${m.leakedGrayClasses.length}`;
+      const mbInfo =
+        `content=${m.contentWidth}px mbDistinct=${m.mbDistinct} mbSpread=${m.mbSpread}px ` +
+        `leakedGray=${m.leakedGrayClasses.length} runtime=${m.runtime.pageError.length + m.runtime.console.length}/${m.runtime.request.length}`;
       if (wantShots) {
         const file = join(outDir, `${brand}-${name}.png`);
         await page.screenshot({ path: file, fullPage: true });
@@ -156,14 +192,24 @@ const offScale = Object.entries(report.pages)
       .map((v) => `${key}: ${v}px`)
   );
 const failed = Object.entries(report.pages).filter(([, p]) => p.error);
+// Gate: a route must load with no thrown error, console error or failed request.
+const runtimeFaults = Object.entries(report.pages)
+  .filter(([, p]) => !p.error)
+  .flatMap(([key, p]) =>
+    [...(p.runtime?.pageError || []), ...(p.runtime?.console || []), ...(p.runtime?.request || [])].map(
+      (msg) => `${key}: ${String(msg).replace(/\s+/g, ' ').slice(0, 150)}`
+    )
+  );
 for (const [key, p] of failed) console.log(`FAIL ${key} — ${String(p.error).slice(0, 90)}`);
 for (const note of offScale) console.log(`OFF-SCALE ${note}`);
 for (const leak of leaks) console.log(`LEAK ${leak}`);
+for (const fault of runtimeFaults) console.log(`RUNTIME ${fault}`);
 
-if (failed.length || offScale.length || leaks.size) {
-  console.error(
-    `\nlayout gate: ${failed.length} failed · ${offScale.length} off-scale margins · ${leaks.size} leaked gray classes`
-  );
+const summary =
+  `\nlayout gate: ${failed.length} failed · ${offScale.length} off-scale margins · ${leaks.size} leaked gray` +
+  ` classes · ${runtimeFaults.length} runtime faults`;
+if (failed.length || offScale.length || leaks.size || runtimeFaults.length) {
+  console.error(summary);
   process.exit(1);
 }
 console.log('layout gate: pass');
